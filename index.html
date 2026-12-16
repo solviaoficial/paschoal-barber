@@ -175,6 +175,23 @@ h2 .s{font-family:var(--script);text-transform:none;letter-spacing:0;color:var(-
 .tk .btn--dark{background:var(--bg);color:var(--cream)}
 @media (max-width:900px){.book__g{grid-template-columns:1fr}.tk{position:relative;top:0}}
 
+.book__head{max-width:640px}
+.opts{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;margin-top:3rem}
+.opt{position:relative;display:flex;flex-direction:column;gap:.5rem;text-align:left;padding:2rem 1.8rem;border-radius:22px;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.opt:hover{transform:translateY(-4px)}
+.opt b{font-family:var(--big);font-weight:400;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1;letter-spacing:.02em}
+.opt span{font-size:.95rem;opacity:.8}
+.opt i{font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-top:.8rem}
+.opt--main{background:var(--gold);color:var(--bg);box-shadow:0 30px 60px -30px rgba(212,168,75,.6)}
+.opt__tag{position:absolute;top:1.2rem;right:1.2rem;background:var(--bg);color:var(--gold);font-size:.66rem!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:.35rem .7rem;border-radius:99px;opacity:1!important}
+.opt--wa{border:1.5px solid rgba(37,211,102,.5);color:var(--cream);background:rgba(37,211,102,.06)}
+.opt--wa svg{width:30px;height:30px;color:#25D366}
+.opt--wa[aria-expanded="true"]{border-color:#25D366;background:rgba(37,211,102,.12)}
+.wapanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.7,0,.2,1)}
+.wapanel>div{overflow:hidden}
+.wapanel.open{grid-template-rows:1fr}
+.wapanel .book__g{padding-top:2.5rem}
+@media (max-width:800px){.opts{grid-template-columns:1fr}.opt__tag{position:static;align-self:flex-start;margin-bottom:.3rem}}
 /* location */
 .loc{padding:14vh 0}
 .loc__g{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:start}
@@ -334,12 +351,30 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 </section>
 
 <section class="book" id="agendar">
-  <div class="wrap book__g">
-    <div>
+  <div class="wrap">
+    <div class="book__head">
       <span class="kick">Agendamento</span>
       <h2 style="margin-top:.8rem">Bora marcar <span class="s">seu horário?</span></h2>
-      <p class="lead" style="margin-top:1rem">Escolha o serviço e o melhor momento. Você agenda direto no Booksy ou manda a mensagem pronta no WhatsApp.</p>
-      <div class="q"><div class="q__t">Serviço</div><div class="chips" data-g="svc">
+      <p class="lead" style="margin-top:1rem">O jeito mais rápido é pelo Booksy: você vê os horários livres e escolhe o barbeiro na hora. Prefere conversar? Vai de WhatsApp.</p>
+    </div>
+    <div class="opts">
+      <a class="opt opt--main" href="https://booksy.com/pt-br/53052_paschoal-barber_barbearias_1042868_sao-bernardo-do-campo" target="_blank" rel="noopener">
+        <span class="opt__tag">Recomendado</span>
+        <b>Agendar no Booksy</b>
+        <span>Horários em tempo real, 24h por dia. Leva menos de 1 minuto.</span>
+        <i>Abrir agenda →</i>
+      </a>
+      <button class="opt opt--wa" id="openWa" aria-expanded="false" aria-controls="waPanel">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>
+        <b>Prefiro pelo WhatsApp</b>
+        <span>Monte sua mensagem e a gente encaixa seu horário.</span>
+        <i id="openWaTxt">Montar mensagem ↓</i>
+      </button>
+    </div>
+    <div class="wapanel" id="waPanel"><div>
+      <div class="book__g">
+        <div>
+          <div class="q"><div class="q__t">Serviço</div><div class="chips" data-g="svc">
         <button class="chip on" data-p="55">Corte degradê<small>R$ 55</small></button>
         <button class="chip" data-p="90">Degradê + barba<small>R$ 90</small></button>
         <button class="chip" data-p="55">Navalhado<small>R$ 55</small></button>
@@ -352,15 +387,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <div class="q"><div class="q__t">Período</div><div class="chips" data-g="per"><button class="chip">Manhã</button><button class="chip on">Tarde</button><button class="chip">Noite</button></div></div>
       <div class="q"><div class="q__t">Seu nome</div><input class="field" id="nome" placeholder="Como te chamamos?" autocomplete="given-name"></div>
     </div>
-    <aside class="tk">
-      <div class="tk__top"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span>Seu horário</span></div>
-      <pre id="msg"></pre>
-      <div class="tk__tot"><span>Valor</span><b id="tot">R$ 55</b></div>
-      <div class="btns">
-        <a class="btn btn--dark" href="https://booksy.com/pt-br/53052_paschoal-barber_barbearias_1042868_sao-bernardo-do-campo" target="_blank" rel="noopener">Agendar no Booksy</a>
-        <a class="btn btn--wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>Enviar no WhatsApp</a>
+        <aside class="tk">
+          <div class="tk__top"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span>Sua mensagem</span></div>
+          <pre id="msg"></pre>
+          <div class="tk__tot"><span>Valor</span><b id="tot">R$ 55</b></div>
+          <div class="btns"><a class="btn btn--wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>Enviar no WhatsApp</a></div>
+        </aside>
       </div>
-    </aside>
+    </div></div>
   </div>
 </section>
 
@@ -416,6 +450,11 @@ const mob=()=>matchMedia('(max-width:900px)').matches;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasG=!!(window.gsap&&window.ScrollTrigger);
 
+/* whatsapp panel */
+const wb=$('#openWa'),wp=$('#waPanel');
+wb.addEventListener('click',()=>{const o=!wp.classList.contains('open');wp.classList.toggle('open',o);wb.setAttribute('aria-expanded',o);$('#openWaTxt').textContent=o?'Fechar ↑':'Montar mensagem ↓';
+  if(o&&window.gsap){gsap.fromTo('#waPanel .q, #waPanel .tk',{y:30,opacity:0},{y:0,opacity:1,stagger:.06,duration:.6,delay:.15,ease:'power3.out'});setTimeout(()=>{window.ScrollTrigger&&ScrollTrigger.refresh();(window.__lenis?__lenis.scrollTo(wp,{offset:-90}):wp.scrollIntoView({behavior:'smooth'}))},350)}
+  else setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),650)});
 /* hours today */
 const d=new Date().getDay();$(`#hours [data-d="${d}"]`)?.classList.add('today');
 
@@ -437,7 +476,7 @@ addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>in
 if(!hasG){document.documentElement.classList.add('no-gsap');$('#intro').remove();return}
 gsap.registerPlugin(ScrollTrigger);
 let lenis;
-if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.1,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-10})}}));}
 
 /* INTRO: logo revealed on black, then flies into the menu while the site appears */
@@ -526,11 +565,10 @@ gsap.from('.cuts__head > *',{y:30,opacity:0,stagger:.1,duration:.8,scrollTrigger
 /* menu */
 gsap.from('.mi',{y:30,opacity:0,stagger:.05,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'.menu__g',start:'top 82%'}});
 gsap.from('.perk',{scale:.94,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.perk',start:'top 88%'}});
-$$('.menu > .wrap > .kick, .menu h2, .book__g > div:first-child > .kick, .book__g > div:first-child > h2, .book__g > div:first-child > .lead, .loc__g > div:first-child > *').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:'top 90%'}}));
+$$('.menu > .wrap > .kick, .menu h2, .book__head > *, .loc__g > div:first-child > *').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:'top 90%'}}));
 
 /* book */
-gsap.from('.q',{y:24,opacity:0,stagger:.08,duration:.7,scrollTrigger:{trigger:'.book',start:'top 65%'}});
-gsap.from('.tk',{y:80,rotation:2,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.tk',start:'top 88%'}});
+gsap.from('.opt',{y:50,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.opts',start:'top 85%'}});
 gsap.from('.hours div',{x:-20,opacity:0,stagger:.05,duration:.5,scrollTrigger:{trigger:'#hours',start:'top 88%'}});
 gsap.from('.map',{clipPath:'inset(100% 0 0 0)',duration:1.4,ease:'power4.out',scrollTrigger:{trigger:'.map',start:'top 85%'}});
 
